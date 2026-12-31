@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History – Freemasonism in Uganda</title>
+  <style>
+    :root { --bg:#f5f4f0; --card:#fff; --navy:#0f172a; --gold:#b5892b; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Georgia, serif; background:var(--bg); color:var(--text); padding-bottom:50px; }
+    header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .back { color:#fff; text-decoration:none; font-size:0.86rem; font-family:system-ui,sans-serif; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.3rem; margin-bottom:6px; color:var(--navy); }
+    .sub { font-size:0.84rem; color:var(--muted); margin-bottom:14px; font-family:system-ui,sans-serif; }
+    .timeline-item { background:#fff; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:10px; border-left:4px solid var(--gold); }
+    .year { font-size:0.74rem; font-weight:800; color:var(--gold); font-family:system-ui,sans-serif; }
+    .title { font-weight:800; font-size:0.95rem; margin:3px 0; color:var(--navy); }
+    .desc { font-size:0.84rem; color:#44403c; line-height:1.55; }
+    .note { background:#fef3c7; border:1px solid #f59e0b; color:#78350f; font-size:0.78rem; padding:10px; border-radius:8px; margin-top:14px; font-family:system-ui,sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/">← Home</a>
+    <strong>History</strong>
+    <span></span>
+  </header>
+
+  <div class="container">
+    <h1>History of Freemasonry in Uganda</h1>
+    <p class="sub">A brief educational timeline based on publicly documented records.</p>
+    <div id="list">Loading timeline...</div>
+    <div class="note">⚠️ Educational archive only. This is not an official Grand Lodge publication and does not describe private ritual content.</div>
+  </div>
+
+  <script>
+    async function init() {
+      const res = await fetch('/api/history');
+      const rows = await res.json();
+      document.getElementById('list').innerHTML = rows.map(h => `
+        <div class="timeline-item">
+          <div class="year">${h.year}</div>
+          <div class="title">${h.title}</div>
+          <div class="desc">${h.description}</div>
+        </div>`).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

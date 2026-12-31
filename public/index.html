@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freemasonism in Uganda – History, Symbols & Archives</title>
+  <style>
+    :root { --bg:#f5f4f0; --card:#fff; --navy:#0f172a; --gold:#b5892b; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--text); padding-bottom:60px; }
+    header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-weight:900; font-size:1.08rem; }
+    .brand span { color:#e2b857; }
+    nav a { color:#e7e5e4; text-decoration:none; font-size:0.78rem; margin-left:10px; font-family:system-ui,sans-serif; }
+    .disclaimer { background:#fef3c7; border-bottom:1px solid #f59e0b; color:#78350f; font-size:0.75rem; padding:8px 14px; text-align:center; font-family:system-ui,sans-serif; }
+    .hero { background:linear-gradient(135deg,#0f172a,#292524); color:#fff; padding:28px 16px; text-align:center; }
+    .hero h1 { font-size:1.45rem; margin-bottom:8px; }
+    .hero p { font-size:0.86rem; color:#d6d3d1; max-width:540px; margin:0 auto; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h2 { font-size:1.15rem; margin:18px 0 10px; color:var(--navy); border-left:4px solid var(--gold); padding-left:8px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; }
+    .card h3 { font-size:1rem; margin-bottom:6px; color:var(--navy); }
+    .card p { font-size:0.85rem; color:#44403c; line-height:1.55; }
+    .timeline-item { border-left:3px solid var(--gold); padding-left:12px; margin-bottom:12px; }
+    .timeline-year { font-size:0.74rem; font-weight:800; color:var(--gold); font-family:system-ui,sans-serif; }
+    .timeline-title { font-weight:700; font-size:0.9rem; }
+    .timeline-desc { font-size:0.82rem; color:var(--muted); }
+    .symbol-card { display:flex; gap:10px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px; }
+    .symbol-card img { width:72px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+    .symbol-card h4 { font-size:0.9rem; margin-bottom:3px; }
+    .symbol-card p { font-size:0.78rem; color:#57534e; }
+    .article-card { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:12px; text-decoration:none; color:inherit; display:block; }
+    .article-card img { width:100%; height:140px; object-fit:cover; }
+    .article-body { padding:12px; }
+    .article-cat { font-size:0.68rem; font-weight:800; color:var(--gold); text-transform:uppercase; font-family:system-ui,sans-serif; }
+    .article-body h4 { font-size:0.92rem; margin:3px 0; }
+    .article-body p { font-size:0.8rem; color:#57534e; }
+    .inquiry-box input, .inquiry-box textarea { width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; font-size:0.85rem; margin-bottom:8px; font-family:system-ui,sans-serif; }
+    .btn { width:100%; background:var(--navy); color:#fff; border:none; padding:11px; border-radius:20px; font-weight:700; cursor:pointer; font-family:system-ui,sans-serif; }
+    footer { background:var(--navy); color:#a8a29e; text-align:center; padding:18px 14px; font-size:0.75rem; font-family:system-ui,sans-serif; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Freemasonism <span>in Uganda</span></div>
+    <nav>
+      <a href="/articles.html">Articles</a>
+      <a href="/history.html">History</a>
+      <a href="/symbols.html">Symbols</a>
+    </nav>
+  </header>
+
+  <div class="disclaimer">
+    ⚠️ Educational & historical archive only — unofficial project, not affiliated with or endorsed by any Grand Lodge.
+  </div>
+
+  <div class="hero">
+    <h1>Freemasonism in Uganda</h1>
+    <p>An independent educational archive of publicly documented history, principles, symbols, and articles relating to Freemasonry in Uganda.</p>
+  </div>
+
+  <div class="container">
+    <h2>Mission, Vision & Core Principles</h2>
+    <div class="card">
+      <h3>Mission</h3>
+      <p>To provide a clear, educational overview of Freemasonry in Uganda through publicly documented historical records, symbols, and articles — without claiming official affiliation.</p>
+    </div>
+    <div class="card">
+      <h3>Vision</h3>
+      <p>To preserve and make accessible accurate public information about Masonic history and principles in Uganda for students, researchers, and curious readers.</p>
+    </div>
+    <div class="card">
+      <h3>Core Principles (Publicly Documented)</h3>
+      <p><strong>Brotherly Love</strong> — respect and understanding among all people.<br>
+      <strong>Relief</strong> — charity and support for those in need.<br>
+      <strong>Truth</strong> — seeking knowledge, honesty, and moral integrity.</p>
+    </div>
+
+    <h2>Brief History Timeline</h2>
+    <div id="historyList">Loading timeline...</div>
+
+    <h2>Signs & Symbols (Educational)</h2>
+    <div id="symbolsList">Loading symbols...</div>
+
+    <h2>Latest Articles & Archives</h2>
+    <div id="articlesList">Loading articles...</div>
+
+    <h2>Contact / Research Inquiry</h2>
+    <div class="card inquiry-box">
+      <input id="inqName" placeholder="Your Name *">
+      <input id="inqEmail" placeholder="Email (optional)">
+      <input id="inqSubject" placeholder="Subject">
+      <textarea id="inqMsg" rows="3" placeholder="Your question or research request..."></textarea>
+      <button class="btn" onclick="sendInquiry()">Send Inquiry</button>
+    </div>
+  </div>
+
+  <footer>
+    Freemasonism in Uganda · Independent Educational Archive · Not an official Masonic body.
+  </footer>
+
+  <script>
+    async function sendInquiry() {
+      const name = document.getElementById('inqName').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const subject = document.getElementById('inqSubject').value.trim();
+      const message = document.getElementById('inqMsg').value.trim();
+      if (!name || !message) { alert('Please enter name and message'); return; }
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+      if (res.ok) {
+        alert('Inquiry sent!');
+        document.getElementById('inqName').value = '';
+        document.getElementById('inqEmail').value = '';
+        document.getElementById('inqSubject').value = '';
+        document.getElementById('inqMsg').value = '';
+      } else alert('Failed');
+    }
+
+    async function init() {
+      const [hRes, sRes, aRes] = await Promise.all([
+        fetch('/api/history'),
+        fetch('/api/symbols'),
+        fetch('/api/articles')
+      ]);
+      const history = await hRes.json();
+      const symbols = await sRes.json();
+      const articles = await aRes.json();
+
+      document.getElementById('historyList').innerHTML = history.slice(0, 4).map(h => `
+        <div class="timeline-item">
+          <div class="timeline-year">${h.year}</div>
+          <div class="timeline-title">${h.title}</div>
+          <div class="timeline-desc">${h.description}</div>
+        </div>`).join('');
+
+      document.getElementById('symbolsList').innerHTML = symbols.slice(0, 4).map(s => `
+        <div class="symbol-card">
+          ${s.image_url ? `<img src="${s.image_url}" alt="">` : ''}
+          <div><h4>${s.name}</h4><p>${s.meaning}</p></div>
+        </div>`).join('');
+
+      document.getElementById('articlesList').innerHTML = articles.slice(0, 3).map(a => `
+        <a class="article-card" href="/article.html?id=${a.id}">
+          ${a.image_url ? `<img src="${a.image_url}" alt="">` : ''}
+          <div class="article-body">
+            <div class="article-cat">${a.category}</div>
+            <h4>${a.title}</h4>
+            <p>${a.excerpt}</p>
+          </div>
+        </a>`).join('') + `<a href="/articles.html" style="display:block;text-align:center;background:#0f172a;color:#fff;padding:10px;border-radius:20px;text-decoration:none;font-weight:700;font-size:0.82rem;font-family:system-ui,sans-serif;">View All Articles & Archives →</a>`;
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles & Archives – Freemasonism in Uganda</title>
+  <style>
+    :root { --bg:#f5f4f0; --card:#fff; --navy:#0f172a; --gold:#b5892b; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Georgia, serif; background:var(--bg); color:var(--text); padding-bottom:50px; }
+    header { background:var(--navy); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .back { color:#fff; text-decoration:none; font-size:0.86rem; font-family:system-ui,sans-serif; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.3rem; margin-bottom:10px; color:var(--navy); }
+    .search { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; margin-bottom:10px; font-family:system-ui,sans-serif; }
+    .tabs { display:flex; gap:6px; overflow-x:auto; margin-bottom:12px; }
+    .tab { padding:6px 12px; border-radius:16px; border:1px solid var(--border); background:#fff; font-size:0.76rem; font-weight:700; cursor:pointer; white-space:nowrap; font-family:system-ui,sans-serif; }
+    .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .article-card { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:12px; text-decoration:none; color:inherit; display:block; }
+    .article-card img { width:100%; height:150px; object-fit:cover; }
+    .article-body { padding:12px; }
+    .article-cat { font-size:0.68rem; font-weight:800; color:var(--gold); text-transform:uppercase; font-family:system-ui,sans-serif; }
+    .article-body h3 { font-size:0.95rem; margin:3px 0; }
+    .article-body p { font-size:0.8rem; color:#57534e; }
+    .meta { font-size:0.72rem; color:var(--muted); margin-top:6px; font-family:system-ui,sans-serif; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/">← Home</a>
+    <strong>Articles & Archives</strong>
+    <span></span>
+  </header>
+
+  <div class="container">
+    <h1>Articles & Archives</h1>
+    <input class="search" id="searchInput" placeholder="Search articles..." oninput="render()">
+    <div class="tabs" id="catTabs"></div>
+    <div id="list">Loading articles...</div>
+  </div>
+
+  <script>
+    let allArticles = [];
+    let activeCat = 'All';
+    const CATS = ['All', 'History', 'Principles', 'Symbols'];
+
+    function setCat(cat) { activeCat = cat; render(); }
+
+    function render() {
+      document.getElementById('catTabs').innerHTML = CATS.map(c =>
+        `<button class="tab ${activeCat === c ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const list = allArticles.filter(a => {
+        if (activeCat !== 'All' && a.category !== activeCat) return false;
+        if (q && !a.title.toLowerCase().includes(q) && !(a.excerpt || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('list').innerHTML = list.length ? list.map(a => `
+        <a class="article-card" href="/article.html?id=${a.id}">
+          ${a.image_url ? `<img src="${a.image_url}" alt="">` : ''}
+          <div class="article-body">
+            <div class="article-cat">${a.category}</div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="meta">${a.author} · ${new Date(a.created_at).toLocaleDateString()}</div>
+          </div>
+        </a>`).join('') : '<p style="text-align:center;color:#777;padding:24px;">No articles found.</p>';
+    }
+
+    async function init() {
+      const res = await fetch('/api/articles');
+      allArticles = await res.json();
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>

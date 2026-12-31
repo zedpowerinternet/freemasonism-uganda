@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel – Freemasonism in Uganda</title>
+  <style>
+    :root { --bg:#f5f4f0; --card:#fff; --navy:#0f172a; --gold:#b5892b; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding-bottom:50px; }
+    header { background:var(--navy); color:#fff; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; }
+    header a { color:#fff; text-decoration:none; font-size:0.85rem; }
+    .container { max-width:720px; margin:0 auto; padding:14px; display:flex; flex-direction:column; gap:14px; }
+    .card { background:var(--card); border-radius:10px; padding:16px; border:1px solid var(--border); }
+    h2 { font-size:1.05rem; margin-bottom:10px; color:var(--navy); }
+    label { display:block; font-size:0.73rem; font-weight:700; margin:7px 0 3px; }
+    input, select, textarea { width:100%; padding:9px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem; background:#fff; }
+    .btn { background:var(--navy); color:#fff; border:none; padding:10px 14px; border-radius:20px; font-weight:700; font-size:0.84rem; cursor:pointer; margin-top:10px; }
+    .btn.sm { padding:5px 10px; font-size:0.74rem; margin-top:0; }
+    .btn.red { background:#dc2626; }
+    .tabs { display:flex; gap:6px; margin-bottom:8px; overflow-x:auto; }
+    .tab { flex:1; padding:9px; border:1px solid var(--border); background:#fff; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.76rem; white-space:nowrap; }
+    .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .row-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--border); font-size:0.82rem; }
+    .row-item:last-child { border-bottom:none; }
+    .msg { font-size:0.8rem; color:#991b1b; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">← Site</a>
+    <strong>Admin Panel</strong>
+    <span></span>
+  </header>
+  <div class="container" id="app"></div>
+
+  <script>
+    let creds = { email: '', password: '' };
+    let tab = 'articles';
+    let articles = [], history = [], symbols = [], comments = [], inquiries = [];
+
+    function headers() {
+      return {
+        'Content-Type': 'application/json',
+        'X-Admin-Email': creds.email,
+        'X-Admin-Password': creds.password
+      };
+    }
+
+    async function loginAdmin() {
+      creds.email = document.getElementById('admEmail').value.trim();
+      creds.password = document.getElementById('admPass').value;
+      const res = await fetch('/api/admin/inquiries', { headers: headers() });
+      if (!res.ok) {
+        document.getElementById('loginMsg').textContent = 'Invalid admin email or password';
+        return;
+      }
+      await loadAdmin();
+    }
+
+    async function loadAdmin() {
+      const [aRes, hRes, sRes, cRes, iRes] = await Promise.all([
+        fetch('/api/articles'),
+        fetch('/api/history'),
+        fetch('/api/symbols'),
+        fetch('/api/admin/comments', { headers: headers() }),
+        fetch('/api/admin/inquiries', { headers: headers() })
+      ]);
+      articles = await aRes.json();
+      history = await hRes.json();
+      symbols = await sRes.json();
+      comments = await cRes.json();
+      inquiries = await iRes.json();
+      render();
+    }
+
+    function setTab(t) { tab = t; render(); }
+
+    async function addArticle() {
+      const payload = {
+        title: document.getElementById('aTitle').value.trim(),
+        category: document.getElementById('aCat').value,
+        excerpt: document.getElementById('aExcerpt').value.trim(),
+        body: document.getElementById('aBody').value.trim(),
+        image_url: document.getElementById('aImg').value.trim(),
+        author: document.getElementById('aAuthor').value.trim() || 'Archives Desk'
+      };
+      const res = await fetch('/api/admin/articles', { method: 'POST', headers: headers(), body: JSON.stringify(payload) });
+      if (res.ok) await loadAdmin(); else alert('Failed');
+    }
+
+    async function deleteArticle(id) {
+      if (!confirm('Delete article?')) return;
+      await fetch(`/api/admin/articles/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    async function addHistory() {
+      const payload = {
+        year: document.getElementById('hYear').value.trim(),
+        title: document.getElementById('hTitle').value.trim(),
+        description: document.getElementById('hDesc').value.trim()
+      };
+      const res = await fetch('/api/admin/history', { method: 'POST', headers: headers(), body: JSON.stringify(payload) });
+      if (res.ok) await loadAdmin(); else alert('Failed');
+    }
+
+    async function deleteHistory(id) {
+      if (!confirm('Delete timeline entry?')) return;
+      await fetch(`/api/admin/history/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    async function addSymbol() {
+      const payload = {
+        name: document.getElementById('sName').value.trim(),
+        meaning: document.getElementById('sMean').value.trim(),
+        image_url: document.getElementById('sImg').value.trim()
+      };
+      const res = await fetch('/api/admin/symbols', { method: 'POST', headers: headers(), body: JSON.stringify(payload) });
+      if (res.ok) await loadAdmin(); else alert('Failed');
+    }
+
+    async function deleteSymbol(id) {
+      if (!confirm('Delete symbol?')) return;
+      await fetch(`/api/admin/symbols/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    async function deleteComment(id) {
+      await fetch(`/api/admin/comments/${id}`, { method: 'DELETE', headers: headers() });
+      await loadAdmin();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (!creds.email || !creds.password) {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Admin Login</h2>
+            <label>Email</label><input id="admEmail" value="zedpowerinternet@gmail.com">
+            <label>Password</label><input id="admPass" type="password" placeholder="admin123">
+            <button class="btn" onclick="loginAdmin()">Login</button>
+            <div id="loginMsg" class="msg"></div>
+          </div>`;
+        return;
+      }
+
+      app.innerHTML = `
+        <div class="tabs">
+          <button class="tab ${tab === 'articles' ? 'active' : ''}" onclick="setTab('articles')">Articles (${articles.length})</button>
+          <button class="tab ${tab === 'history' ? 'active' : ''}" onclick="setTab('history')">History (${history.length})</button>
+          <button class="tab ${tab === 'symbols' ? 'active' : ''}" onclick="setTab('symbols')">Symbols (${symbols.length})</button>
+          <button class="tab ${tab === 'comments' ? 'active' : ''}" onclick="setTab('comments')">Comments (${comments.length})</button>
+          <button class="tab ${tab === 'inquiries' ? 'active' : ''}" onclick="setTab('inquiries')">Inquiries (${inquiries.length})</button>
+        </div>
+
+        ${tab === 'articles' ? `
+          <div class="card">
+            <h2>Publish New Article</h2>
+            <label>Title</label><input id="aTitle">
+            <label>Category</label>
+            <select id="aCat"><option>History</option><option>Principles</option><option>Symbols</option></select>
+            <label>Author</label><input id="aAuthor" value="Archives Desk">
+            <label>Excerpt</label><textarea id="aExcerpt" rows="2"></textarea>
+            <label>Body</label><textarea id="aBody" rows="4"></textarea>
+            <label>Image URL</label><input id="aImg" placeholder="https://...">
+            <button class="btn" onclick="addArticle()">Publish Article</button>
+          </div>
+          <div class="card">
+            <h2>Existing Articles</h2>
+            ${articles.map(a => `
+              <div class="row-item">
+                <div><strong>${a.title}</strong><br><span style="color:#777;">${a.category} · ${a.views || 0} views</span></div>
+                <button class="btn red sm" onclick="deleteArticle(${a.id})">Del</button>
+              </div>`).join('')}
+          </div>
+        ` : ''}
+
+        ${tab === 'history' ? `
+          <div class="card">
+            <h2>Add Timeline Entry</h2>
+            <label>Year / Era</label><input id="hYear" placeholder="e.g. 1920s">
+            <label>Title</label><input id="hTitle">
+            <label>Description</label><textarea id="hDesc" rows="2"></textarea>
+            <button class="btn" onclick="addHistory()">Add Entry</button>
+          </div>
+          <div class="card">
+            <h2>Timeline</h2>
+            ${history.map(h => `
+              <div class="row-item">
+                <div><strong>${h.year} – ${h.title}</strong><br><span style="color:#777;">${h.description}</span></div>
+                <button class="btn red sm" onclick="deleteHistory(${h.id})">Del</button>
+              </div>`).join('')}
+          </div>
+        ` : ''}
+
+        ${tab === 'symbols' ? `
+          <div class="card">
+            <h2>Add Symbol</h2>
+            <label>Name</label><input id="sName">
+            <label>Meaning</label><textarea id="sMean" rows="2"></textarea>
+            <label>Image URL</label><input id="sImg" placeholder="https://...">
+            <button class="btn" onclick="addSymbol()">Add Symbol</button>
+          </div>
+          <div class="card">
+            <h2>Existing Symbols</h2>
+            ${symbols.map(s => `
+              <div class="row-item">
+                <div><strong>${s.name}</strong><br><span style="color:#777;">${s.meaning}</span></div>
+                <button class="btn red sm" onclick="deleteSymbol(${s.id})">Del</button>
+              </div>`).join('')}
+          </div>
+        ` : ''}
+
+        ${tab === 'comments' ? `
+          <div class="card">
+            <h2>Article Comments</h2>
+            ${comments.length ? comments.map(c => `
+              <div class="row-item">
+                <div><strong>${c.name}</strong> on Article #${c.article_id}<br><span style="color:#777;">${c.comment}</span></div>
+                <button class="btn red sm" onclick="deleteComment(${c.id})">Del</button>
+              </div>`).join('') : '<p style="color:#777;">No comments yet.</p>'}
+          </div>
+        ` : ''}
+
+        ${tab === 'inquiries' ? `
+          <div class="card">
+            <h2>Research / Contact Inquiries</h2>
+            ${inquiries.length ? inquiries.map(i => `
+              <div class="row-item">
+                <div><strong>${i.name}</strong> (${i.email || 'no email'})<br><span style="color:#777;">${i.subject || ''}: ${i.message}</span></div>
+              </div>`).join('') : '<p style="color:#777;">No inquiries yet.</p>'}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
