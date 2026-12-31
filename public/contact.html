@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Freemasonism in Uganda</title>
+  <style>
+    :root { --bg:#f5f4f0; --card:#fff; --navy:#0f172a; --gold:#b5892b; --text:#1c1917; --muted:#57534e; --border:#e7e5e4; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Georgia, serif; background:var(--bg); color:var(--text); padding-bottom:70px; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    h1 { font-size:1.3rem; color:var(--navy); margin:12px 0 6px; }
+    .sub { font-size:0.84rem; color:var(--muted); margin-bottom:14px; font-family:system-ui,sans-serif; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:12px; font-family:system-ui,sans-serif; }
+    label { display:block; font-size:0.75rem; font-weight:700; margin:8px 0 3px; }
+    input, textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:8px; font-size:0.86rem; background:#fff; }
+    .btn { width:100%; background:var(--navy); color:#fff; border:none; padding:12px; border-radius:20px; font-weight:700; cursor:pointer; margin-top:10px; }
+    .note { background:#fef3c7; border:1px solid #f59e0b; color:#78350f; font-size:0.78rem; padding:10px; border-radius:8px; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contact & Research Inquiry</h1>
+    <p class="sub">Send corrections, source suggestions, or research questions about Freemasonry in Uganda.</p>
+
+    <div class="card">
+      <label>Your Name *</label>
+      <input id="cName" placeholder="Enter your name">
+      <label>Email (optional)</label>
+      <input id="cEmail" type="email" placeholder="you@example.com">
+      <label>Subject</label>
+      <input id="cSubject" placeholder="e.g. Historical source / Correction">
+      <label>Message *</label>
+      <textarea id="cMsg" rows="4" placeholder="Write your inquiry..."></textarea>
+      <button class="btn" onclick="submitContact()">Send Inquiry</button>
+      <div class="note">⚠️ This is an independent educational archive — we do not provide membership applications, fees, or official lodge contacts.</div>
+    </div>
+  </div>
+
+  <script>
+    async function submitContact() {
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const subject = document.getElementById('cSubject').value.trim();
+      const message = document.getElementById('cMsg').value.trim();
+      if (!name || !message) { alert('Please enter name and message'); return; }
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message })
+      });
+      if (res.ok) {
+        alert('Inquiry sent! Thank you.');
+        document.getElementById('cName').value = '';
+        document.getElementById('cEmail').value = '';
+        document.getElementById('cSubject').value = '';
+        document.getElementById('cMsg').value = '';
+      } else alert('Failed');
+    }
+  </script>
+  <script src="/layout.js"></script>
+</body>
+</html>
