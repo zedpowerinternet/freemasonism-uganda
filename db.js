@@ -91,7 +91,7 @@ async function initDb() {
       ['The Level', 'A symbol of equality among all people. It reminds members that every human being deserves respect and that rank and wealth do not make one person superior to another.', 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800'],
       ['The Plumb Rule', 'Symbol of uprightness and integrity. The Plumb reminds members to live honestly and justly, keeping their actions aligned with truth.', 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800'],
       ['The Trowel', 'Symbol of spreading brotherly love and affection. It is used to unite people in harmony and cement the bonds of friendship.', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800'],
-      ['The All-Seeing Eye', 'A symbol often depicted above the Square and Compasses, representing watchfulness, care, and the idea that one’s actions are observed by a higher moral authority.']
+      ['The All-Seeing Eye', 'A symbol often depicted above the Square and Compasses, representing watchfulness, care, and the idea that one’s actions are observed by a higher moral authority.', '']
     ];
     const ins = await db.prepare('INSERT INTO symbols (name, meaning, image_url, created_at) VALUES (?, ?, ?, ?)');
     for (const s of symbols) await ins.run([...s, new Date().toISOString()]);
